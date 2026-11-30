@@ -1,6 +1,6 @@
-# 🌤️ WeatherC – Weather Forecast App
+# 🌦️ WeatherC – Weather Forecast App
 
-WeatherC is a simple and responsive weather forecast web application that allows users to check current weather conditions and forecast information for different locations.
+WeatherC is a responsive weather dashboard that allows users to search for weather information in different cities, view hourly and 7-day forecasts, and explore locations using an interactive map.
 
 ## 🌍 Live Demo
 
@@ -9,34 +9,62 @@ WeatherC is a simple and responsive weather forecast web application that allows
 ## ✨ Features
 
 - Search weather information by city name
+- Get weather information using current location (GPS)
 - Display current weather conditions
-- Show temperature and feels-like temperature
+- Show temperature in Celsius
 - Display humidity and wind speed
-- Show hourly weather forecast
-- Display 5-day weather forecast
-- Show sunrise and sunset times
 - Weather condition icons and descriptions
+- Hourly weather forecast
+- 7-day weather forecast
+- Interactive map using Leaflet
+- Automatically update map location when searching for a city
+- Display location marker on the map
 - Responsive user interface
+- Horizontal forecast cards
 
 ## 🛠️ Technologies Used
 
 - HTML5
 - CSS3
 - JavaScript
-- Bootstrap 5.3.3
+- Bootstrap 5
+- Bootstrap Icons
+- Leaflet.js
 
-## 🌐 API Used
+## 🌐 APIs & Services Used
 
-**WeatherAPI.com**
+### OpenWeatherMap API
 
-WeatherC uses WeatherAPI.com to retrieve:
+Used to retrieve:
 
-- Current weather data
+- Current weather information
+- Temperature
+- Humidity
+- Wind speed
+- Weather conditions
+- Weather icons
+- City coordinates
+
+API Website: https://openweathermap.org/api
+
+### Open-Meteo API
+
+Used to retrieve:
+
 - Hourly forecast data
-- 5-day forecast data
-- Sunrise and sunset information
+- 7-day weather forecast
+- Daily maximum and minimum temperatures
+- Weather codes
+- Precipitation probability
 
-API Website: https://www.weatherapi.com/
+API Website: https://open-meteo.com/
+
+### Leaflet & OpenStreetMap
+
+Used to display an interactive map, location markers, and map navigation.
+
+- Leaflet: https://leafletjs.com/
+- OpenStreetMap: https://www.openstreetmap.org/
 
 ## 📁 Project Structure
 
@@ -44,27 +72,27 @@ API Website: https://www.weatherapi.com/
 WeatherC/
 │
 ├── index.html
+├── app.js
 ├── README.md
 │
 ├── css/
 │   └── style.css
 │
-└── js/
-    ├── script.js
-    └── weather.js
+└── img/
+    └── background.png
 ```
 
 ## 🚀 How to Run the Project
 
 1. Clone or download this repository.
 2. Open the project folder in Visual Studio Code.
-3. Create an API key from WeatherAPI.com.
-4. Add your API key to the `weather.js` file.
-5. Open `index.html` using Live Server.
+3. Configure your OpenWeatherMap API key in `app.js`.
+4. Open `index.html` using Live Server.
+5. Search for a city or allow location access to view local weather information.
 
 ## 🎯 Project Purpose
 
-This project was developed to improve my practical knowledge of web development, JavaScript, API integration, and responsive web design.
+This project was developed to improve my practical knowledge of web development, JavaScript, API integration, DOM manipulation, responsive web design, and working with external libraries.
 
 ## 👨‍💻 Developer
 
