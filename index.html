@@ -6,142 +6,120 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WeatherC App</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <h1>Welcome to WeatherC</h1>
+    <div class="container-fluid">
+        <div class="row">
 
-    <nav class="navbar navbar-expand-lg navbar-dark weather-navbar">
-        <div class="container">
-            <a class="navbar-brand" href="#">
-                WeatherC
-            </a>
-            <span class="navbar-text">
-                Connected to your sky
-            </span>
-        </div>
-    </nav>
+            <div class="col-12 col-md-3 col-lg-2 sidebar">
+                <div class="logo">
+                    <h3> <i class="bi bi-cloud-sun"></i> WeatherC</h3>
+                    <div class="menu">
 
-    <div class="container mt-5">
-        <div class="text-center">
-            <h1>Check Your Weather</h1>
-            <p>Find the weather information of your city</p>
-        </div>
-        <div class="row justify-content-center mt-4">
-            <div class="col-md-6">
-                <div class="input-group">
-                    <input type="text" class="form-control" placeholder="Enter city name..." id="cityInput">
-                    <button class="btn btn-primary" id="searchButton">
-                        Search
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
+                        <div class="menu-item">
+                            <i class="bi bi-house"></i>
+                            <span>Home</span>
+                        </div>
 
+                        <div class="menu-item">
+                            <i class="bi bi-search"></i>
+                            <span>Search</span>
+                        </div>
 
-    <div class="row justify-content-center mt-5">
-        <div class="col-md-8">
-            <div class="weather-card">
-                <h2 id="cityName">Colombo, Sri Lanka</h2>
-                <p class="weather-date" id="currentDate">
-                    Saturday, November 21
-                </p>
-                <div class="weather-icon" id="weatherIcon">
-                    ☀️
-                </div>
+                        <div class="menu-item">
+                            <i class="bi bi-geo-alt"></i>
+                            <span>My Locations</span>
+                        </div>
 
-                <h1 class="temperature" id="temperature">29°C</h1>
-                <h3 class="weather-condition" id="weatherCondition">
-                    Sunny
-                </h3>
-                <p class="weather-description" id="weatherDescription">
-                    Clear sky with bright sunshine
-                </p>
-                <hr>
+                        <div class="sidebar-bottom">
 
-                <div class="row text-center">
-                    <div class="col-4">
-
-                        <h5>Humidity</h5>
-                        <p id="humidity">75%</p>
-
-                    </div>
-
-                    <div class="col-4">
-
-                        <h5>Wind Speed</h5>
-                        <p id="windSpeed">12 km/h</p>
-
-                    </div>
-
-                    <div class="col-4">
-
-                        <h5>Feels Like</h5>
-                        <p id="feelsLike">32°C</p>
+                            <div class="menu-item">
+                                <i class="bi bi-gear"></i>
+                                <span>Settings</span>
+                            </div>
+                        </div>
 
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
 
+            <div class="col-12 col-md-9 col-lg-10 mainbar">
 
-    <div class="row justify-content-center mt-5">
-        <div class="col-md-8">
-            <h3 class="section-title">Hourly Forecast</h3>
-            <div class="hourly-card">
-                <div class="row text-center" id="hourlyForecast">
-                </div>
-            </div>
-        </div>
-    </div>
+                <div class="header">
 
+                    <div class="search-box">
+                        <i class="bi bi-search"></i>
+                        <input type="text" id="cityInput" placeholder="Search city...">
 
-    <div class="row justify-content-center mt-5">
-        <div class="col-md-8">
-            <h3 class="section-title">5-Day Forecast</h3>
-            <div class="forecast-card" id="dailyForecast">
-            </div>
-        </div>
-    </div>
+                        <button type="button" id="searchBtn" class="btn-solid btn-sm">Search</button>
+                    </div>
 
-
-    <div class="container mt-5">
-        <h3 class="section-title">Sunrise & Sunset</h3>
-        <div class="sun-card">
-            <div class="row text-center">
-
-                <div class="col-6">
-                    <h1>🌅</h1>
-                    <h5 >Sunrise</h5>
-                    <h4 id="sunriseTime">6:05 AM</h4>
                 </div>
 
-                <div class="col-6">
-                    <h1>🌇</h1>
-                    <h5>Sunset</h5>
-                    <h4 id="sunsetTime">6:02 PM</h4>
+
+                <div class="dashboard">
+
+                    <div class="row">
+
+                        <div class="col-lg-6">
+                            <div class="wCard">
+
+                                <div class="WInfo">
+                                    <h1 id="cityName">Colombo, Sri Lanka</h1>
+                                    <h2 id="date">Monday, Nov 30, 2026</h2>
+                                    <h3 id="temperature">28°C</h3>
+                                    <h4 id="description">Partly Cloudy</h4>
+
+                                    <p>Humidity: <span id="humidity">70%</span></p>
+                                    <p>Wind: <span id="wind">3 m/s</span></p>
+                                </div>
+
+                                <div class="wIcon">
+                                    <img id="weatherIcon" src="" alt="Weather">
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                        <div class="col-lg-6">
+                            <div class="weatherMap">
+                                <div id="weatherMap"></div>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="hourlyForecast">
+                        <h4>Hourly Forecast</h4>
+
+                        <div id="hourlyForecast" class="d-flex gap-3 overflow-auto">
+                        </div>
+                    </div>
+
+
+                    <div class="weeklyForecast">
+                        <h4>7 Day Forecast</h4>
+
+                        <div id="weeklyForecast" class="d-flex gap-3 overflow-auto">
+                        </div>
+                    </div>
+
                 </div>
+
             </div>
+
         </div>
     </div>
 
-
-    <footer class="weather-footer">
-        <h3>WeatherC</h3>
-        <p>Location data © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap
-                contributors</a></p>
-        <p>Copyright 2026 WeatherC</p>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/weather.js"></script>
-    <script src="js/script.js"></script>
-
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
 </body>
 
 </html>
