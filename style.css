@@ -334,14 +334,14 @@ body {
 }
 
 .day-card {
-    min-width: 125px;
-    padding: 18px 12px;
+    width: 100%;
+    min-width: 0;
+    padding: 18px 8px;
     text-align: center;
     background: rgba(255, 255, 255, 0.15);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 15px;
     color: white;
-    flex-shrink: 0;
     transition: 0.3s;
 }
 
@@ -539,4 +539,16 @@ body {
         padding: 8px 10px;
     }
 
+}
+
+@media (max-width: 767px) {
+    #weeklyForecast {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+    #weeklyForecast {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
 }
