@@ -1,8 +1,4 @@
 
-const apiKey = "";
-
-// HTML ELEMENTS
-
 const cityInput = document.getElementById("cityInput");
 const searchBtn = document.getElementById("searchBtn");
 
@@ -17,7 +13,7 @@ const dateEl = document.getElementById("date");
 const hourlyForecast = document.getElementById("hourlyForecast");
 const weeklyForecast = document.getElementById("weeklyForecast");
 
-// MAP INITIALIZATION
+// MAP
 
 const map = L.map("weatherMap").setView([6.9271, 79.8612], 10);
 
@@ -27,75 +23,62 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
 
 const marker = L.marker([6.9271, 79.8612]).addTo(map);
 
-// DATE
-
-const today = new Date();
-
-if (dateEl) {
-    dateEl.innerText = today.toDateString();
-}
-
-// SHOW ERROR
-
-function showError(message) {
-    alert(message);
-}
-
-// GET WEATHER
+// SEARCH CITY
 
 function getWeather(city) {
 
-    const encodedCity = encodeURIComponent(city);
+    const url =
+        `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`;
 
-    const apiURL = `https://api.openweathermap.org/data/2.5/weather?q=${encodedCity}&appid=${apiKey}&units=metric`;
+    fetch(url)
 
-    fetch(apiURL)
-
-        .then(function (response) {
+        .then(response => {
 
             if (!response.ok) {
-                throw new Error("City not found or API error");
+                throw new Error("City search failed");
             }
 
             return response.json();
 
         })
 
-        .then(function (data) {
+        .then(data => {
 
-            console.log(data);
+            if (!data.results || data.results.length === 0) {
+                throw new Error("City not found");
+            }
 
-            showWeather(data);
+            const location = data.results[0];
 
-            const lat = data.coord.lat;
-            const lon = data.coord.lon;
-
-            map.setView([lat, lon], 10);
-            marker.setLatLng([lat, lon]);
-
-            getForecast(lat, lon);
+            getWeatherByLocation(
+                location.latitude,
+                location.longitude,
+                location.name,
+                location.country
+            );
 
         })
 
-        .catch(function (error) {
-
-            showError("City not found or API error!");
+        .catch(error => {
 
             console.error(error);
+
+            alert("City not found! Please enter a valid city.");
 
         });
 
 }
 
-// GET WEATHER BY LOCATION
+// CURRENT LOCATION WEATHER
 
-function getWeatherByLocation(lat, lon) {
+function getWeatherByLocation(lat, lon, name = "", country = "") {
 
-    const apiURL = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${apiKey}&units=metric`;
+    const url =
+        `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=7`;
 
-    fetch(apiURL)
+    fetch(url)
 
-        .then(function (response) {
+        .then(response => {
 
             if (!response.ok) {
                 throw new Error("Weather API Error");
@@ -105,162 +88,116 @@ function getWeatherByLocation(lat, lon) {
 
         })
 
-        .then(function (data) {
+        .then(data => {
 
             console.log(data);
 
-            showWeather(data);
-
-            map.setView([lat, lon], 10);
-            marker.setLatLng([lat, lon]);
-
-            getForecast(lat, lon);
-
-        })
-
-        .catch(function (error) {
-
-            console.error(error);
-
-            showError("Unable to get current weather!");
-
-        });
-
-}
-
-// DISPLAY WEATHER DETAILS
-
-function showWeather(data) {
-
-    cityName.innerText = `${data.name}, ${data.sys.country}`;
-
-    temperature.innerText = `${Math.round(data.main.temp)}°C`;
-
-    description.innerText = data.weather[0].description;
-
-    humidity.innerText = `${data.main.humidity}%`;
-
-    wind.innerText = `${data.wind.speed} m/s`;
-
-    weatherIcon.src = `https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png`;
-
-    weatherIcon.alt = data.weather[0].description;
-
-}
-
-// SEARCH BUTTON
-
-searchBtn.addEventListener("click", function () {
-
-    const city = cityInput.value.trim();
-
-    if (city !== "") {
-
-        getWeather(city);
-
-    }
-    else {
-
-        alert("Please enter a city name!");
-
-    }
-
-});
-
-// ENTER KEY
-
-cityInput.addEventListener("keydown", function (event) {
-
-    if (event.key === "Enter") {
-
-        searchBtn.click();
-
-    }
-
-});
-
-// GET FORECAST
-
-function getForecast(lat, lon) {
-
-    const forecastURL = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=7`;
-
-    fetch(forecastURL)
-
-        .then(function (response) {
-
-            if (!response.ok) {
-                throw new Error("Forecast API Error");
-            }
-
-            return response.json();
-
-        })
-
-        .then(function (data) {
-
-            console.log(data);
-
-            if (!data.hourly || !data.daily) {
-                throw new Error("Forecast data unavailable");
-            }
+            showWeather(data, name, country);
 
             showHourlyForecast(data);
 
             showWeeklyForecast(data);
 
+            // UPDATE MAP
+
+            map.setView([lat, lon], 10);
+
+            marker.setLatLng([lat, lon]);
+
         })
 
-        .catch(function (error) {
+        .catch(error => {
 
             console.error(error);
 
-            hourlyForecast.innerHTML = "<p>Hourly forecast unavailable</p>";
-
-            weeklyForecast.innerHTML = "<p>Weekly forecast unavailable</p>";
+            alert("Unable to load weather information!");
 
         });
 
 }
 
-// SHOW HOURLY FORECAST
+// DISPLAY CURRENT WEATHER
+
+function showWeather(data, name, country) {
+
+    const current = data.current;
+
+    cityName.innerText = name
+        ? `${name}, ${country}`
+        : "My Location";
+
+    temperature.innerText =
+        `${Math.round(current.temperature_2m)}°C`;
+
+    description.innerText =
+        getWeatherText(current.weather_code);
+
+    humidity.innerText =
+        `${current.relative_humidity_2m}%`;
+
+    wind.innerText =
+        `${current.wind_speed_10m} km/h`;
+
+    // WEATHER ICON
+
+    weatherIcon.className =
+        `bi ${getWeatherIcon(current.weather_code)}`;
+
+    // DATE
+
+    dateEl.innerText = new Date(
+        current.time
+    ).toLocaleDateString("en-US", {
+        weekday: "long",
+        month: "short",
+        day: "numeric",
+        year: "numeric"
+    });
+
+}
+
+// HOURLY FORECAST
 
 function showHourlyForecast(data) {
 
     hourlyForecast.innerHTML = "";
 
-    const currentTime = new Date();
+    const times = data.hourly.time;
 
-    let currentHour = data.hourly.time.findIndex(function (time) {
+    const currentTime = new Date(data.current.time);
 
-        return new Date(time).getTime() >= currentTime.getTime();
+    let startIndex = times.findIndex(time => {
+
+        return new Date(time) >= currentTime;
 
     });
 
-    if (currentHour === -1) {
-        currentHour = 0;
-    }
+    if (startIndex === -1) startIndex = 0;
 
-    let hourlyHTML = "";
+    let html = "";
 
     for (
-        let i = currentHour;
-        i < currentHour + 10 && i < data.hourly.time.length;
+        let i = startIndex;
+        i < startIndex + 14 && i < times.length;
         i++
     ) {
 
-        const time = data.hourly.time[i];
+        const time = times[i];
 
         const temp = data.hourly.temperature_2m[i];
 
         const rain = data.hourly.precipitation_probability[i];
 
-        const hour = time.split("T")[1].substring(0, 5);
+        const code = data.hourly.weather_code[i];
 
-        const card = `
+        const hour = time.split("T")[1];
+
+        html += `
             <div class="hour-card">
 
                 <p>${hour}</p>
+
+                <i class="bi ${getWeatherIcon(code)}"></i>
 
                 <h5>${Math.round(temp)}°C</h5>
 
@@ -269,23 +206,21 @@ function showHourlyForecast(data) {
             </div>
         `;
 
-        hourlyHTML += card;
-
     }
 
-    hourlyForecast.innerHTML = hourlyHTML;
+    hourlyForecast.innerHTML = html;
 
 }
 
-// SHOW WEEKLY FORECAST
+// WEEKLY FORECAST
 
 function showWeeklyForecast(data) {
 
     weeklyForecast.innerHTML = "";
 
-    let weeklyHTML = "";
+    let html = "";
 
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < data.daily.time.length; i++) {
 
         const day = data.daily.time[i];
 
@@ -295,20 +230,20 @@ function showWeeklyForecast(data) {
 
         const code = data.daily.weather_code[i];
 
-        const date = new Date(day + "T00:00:00");
+        const date = new Date(day + "T12:00:00");
 
         const dayName = date.toLocaleDateString("en-US", {
             weekday: "short"
         });
 
-        const weatherText = getWeatherText(code);
-
-        const card = `
+        html += `
             <div class="day-card">
 
                 <h6>${dayName}</h6>
 
-                <p>${weatherText}</p>
+                <i class="bi ${getWeatherIcon(code)}"></i>
+
+                <p>${getWeatherText(code)}</p>
 
                 <span>${Math.round(maxTemp)}°</span>
 
@@ -317,61 +252,43 @@ function showWeeklyForecast(data) {
             </div>
         `;
 
-        weeklyHTML += card;
-
     }
 
-    weeklyForecast.innerHTML = weeklyHTML;
+    weeklyForecast.innerHTML = html;
 
 }
 
-// WEATHER DESCRIPTION
+// SEARCH BUTTON
 
-function getWeatherText(code) {
+searchBtn.addEventListener("click", function () {
 
-    if (code === 0) {
-        return "Clear";
+    const city = cityInput.value.trim();
+
+    if (city === "") {
+
+        alert("Please enter a city name!");
+
+        return;
+
     }
 
-    else if (code === 1 || code === 2) {
-        return "Partly Cloudy";
+    getWeather(city);
+
+});
+
+// ENTER KEY
+
+cityInput.addEventListener("keydown", function (event) {
+
+    if (event.key === "Enter") {
+
+        getWeather(cityInput.value.trim());
+
     }
 
-    else if (code === 3) {
-        return "Cloudy";
-    }
+});
 
-    else if (code >= 45 && code <= 48) {
-        return "Fog";
-    }
-
-    else if (code >= 51 && code <= 67) {
-        return "Rain";
-    }
-
-    else if (code >= 71 && code <= 77) {
-        return "Snow";
-    }
-
-    else if (code >= 80 && code <= 82) {
-        return "Rain Showers";
-    }
-
-    else if (code >= 85 && code <= 86) {
-        return "Snow Showers";
-    }
-
-    else if (code >= 95) {
-        return "Thunderstorm";
-    }
-
-    else {
-        return "Unknown";
-    }
-
-}
-
-// GET CURRENT LOCATION
+// CURRENT LOCATION
 
 navigator.geolocation.getCurrentPosition(
 
