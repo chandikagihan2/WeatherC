@@ -48,6 +48,35 @@ function getWeatherIcon(code) {
     return "bi-cloud-fill";
 }
 
+// WEATHER DESCRIPTION
+
+function getWeatherText(code) {
+
+    if (code === 0) return "Clear Sky";
+
+    if (code === 1) return "Mainly Clear";
+
+    if (code === 2) return "Partly Cloudy";
+
+    if (code === 3) return "Overcast";
+
+    if (code <= 48) return "Fog";
+
+    if (code <= 55) return "Drizzle";
+
+    if (code <= 67) return "Rain";
+
+    if (code <= 77) return "Snow";
+
+    if (code <= 82) return "Rain Showers";
+
+    if (code <= 86) return "Snow Showers";
+
+    if (code >= 95) return "Thunderstorm";
+
+    return "Unknown";
+}
+
 // SEARCH CITY
 
 function getWeather(city) {
