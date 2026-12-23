@@ -1,5 +1,5 @@
 
-const apiKey = "YOUR_OPENWEATHER_API_KEY";
+const apiKey = "";
 
 // HTML ELEMENTS
 
