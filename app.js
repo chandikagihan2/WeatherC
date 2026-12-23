@@ -23,6 +23,31 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
 
 const marker = L.marker([6.9271, 79.8612]).addTo(map);
 
+// WEATHER ICONS
+
+function getWeatherIcon(code) {
+
+    if (code === 0) return "bi-sun-fill";
+
+    if (code <= 2) return "bi-cloud-sun-fill";
+
+    if (code === 3) return "bi-cloud-fill";
+
+    if (code <= 48) return "bi-cloud-fog2-fill";
+
+    if (code <= 67) return "bi-cloud-rain-heavy-fill";
+
+    if (code <= 77) return "bi-snow";
+
+    if (code <= 82) return "bi-cloud-rain-fill";
+
+    if (code <= 86) return "bi-cloud-snow-fill";
+
+    if (code >= 95) return "bi-cloud-lightning-rain-fill";
+
+    return "bi-cloud-fill";
+}
+
 // SEARCH CITY
 
 function getWeather(city) {
